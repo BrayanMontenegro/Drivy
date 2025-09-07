@@ -1,0 +1,45 @@
+/* Fuente opcional */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+  --bg:#0b0b0b; --panel:#121212; --panel-2:#171717; --ink:#eaeaea; --muted:#9ca3af;
+  --primary:#22c55e; --primary-ink:#0b0b0b; --accent:#3b82f6; --border:#2a2a2a; --border-dim:#1a1a1a;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+
+.page{min-height:100vh;padding:16px}
+.card{max-width:960px;margin:0 auto;background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:16px}
+.title{font-size:28px;margin:0}
+.lead{line-height:1.55;opacity:.95}
+.images-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.btn{padding:10px 14px;border-radius:12px;background:#1f2937;color:var(--ink);border:1px solid #374151;cursor:pointer}
+.btn-primary{background:var(--primary);color:var(--primary-ink);font-weight:700;border:none}
+.footer{text-align:center;opacity:.6;margin-top:12px;font-size:12px}
+
+.topbar{max-width:960px;margin:0 auto 12px;display:flex;align-items:center;gap:8px}
+.spacer{flex:1}
+.pill{padding:6px 10px;border-radius:999px;background:#111827;border:1px solid #374151;opacity:.9}
+.actions{max-width:960px;margin:12px auto;display:flex;justify-content:center}
+
+.board{max-width:960px;margin:0 auto;display:grid;gap:8px}
+.tile{min-height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;text-align:center;padding:6px}
+.tile-real{background:var(--panel-2);border:1px solid var(--border)}
+.tile-empty{background:#0f0f0f;border:1px dashed var(--border-dim);opacity:.5}
+.tile-label{font-size:12px;opacity:.9;margin-bottom:6px}
+.token{width:12px;height:12px;border-radius:999px;background:#f43f5e;box-shadow:0 0 0 3px rgba(244,63,94,.35)}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:#121212;border:1px solid var(--border);border-radius:16px;max-width:640px;width:100%;padding:16px}
+.modal-title{margin:0 0 8px;font-size:20px}
+.modal-text{opacity:.95;line-height:1.55}
+.modal-options{display:grid;gap:8px;margin-top:10px}
+.modal-hint{opacity:.8;margin-top:8px;font-size:14px}
+
+/* Responsive: en pantallas estrechas, apilar imágenes */
+@media (max-width: 560px){
+  .images-row{grid-template-columns:1fr}
+  .hero-img{height:160px}
+}
