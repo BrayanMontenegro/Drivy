@@ -32,7 +32,71 @@ export const QUESTIONS = [
     explain: "En un cruce peatonal marcado, el peatón tiene prioridad.",
   },
   // 👉 Agrega más preguntas copiando este formato
+
+  {
+    id: "q4",
+    level: "A1",
+    type: "multiple",
+    text: "ayudar a un ciego cruzar la calle es correcto-",
+    options: ["si,es correcto", "No, no es correcto", "dejo que cruce la calle solo"],
+    correctIndex: 0,
+    explain: "si el ciego cruza la calle solo, es un peligro.",
+  },
+
+    {
+    id: "q5",
+    level: "A1",
+    type: "multiple",
+    text: "puedo ir en una llamada mientras condusco el auto?",
+    options: ["si, es correcto", "No, no lo veo correcto", "si puedo ir en una llamada mientras manejo el auto"],
+    correctIndex: 1,
+    explain: "el telefono suele ser una distraccion.",
+  },
+  
+ { 
+    id: "q6",
+    level: "A1",
+    type: "multiple",
+    text: "solo cruzamos la calle por el paso o senda peatonal, aunque el semaforo este en verde",
+    options: ["no, no debemos cruzar", "no, el semaforo tiene que estar en rojo", "si, si debo cruzar"],
+    correctIndex: 2,
+    explain: "la luz roja imdica que no se puede pasar.",
+  },
+  
+  
+ { 
+    id: "q7",
+    level: "A2",
+    type: "multiple",
+    text: "cruzar la calle entre 2 vehiculos estacionados es buena opcion",
+    options: ["si, con cuidado de que no me atropelle un auto", "no, no es buena opcion", "si, si es buena opcion"],
+    correctIndex: 1,
+    explain: "puede ocacionar un accidente.",
+  },
+
+  {
+    id: "q8",
+    level: "A2",
+    type: "multiple",
+    text: "debo de seguir las indicaciones de las señales de transito",
+    options: ["aveces", "si, debo de seguir las indicaciones", "no,las debo de seguir"],
+    correctIndex: 1,
+    explain: "podemos evitar accidentes.",
+  },
+  
+  
+{
+    id: "q10",
+    level: "A2",
+    type: "multiple",
+    text: "es util el uso del casco",
+    options: ["si, es util", "aveces", "no es util"],
+    correctIndex: 0,
+    explain: "el casco esta especialmente recomendado para evitar insolacion.",
+  },
+
 ];
+
 
 // Señales con breve tip. Usa name como clave corta
 export const SIGNS = [
