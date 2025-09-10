@@ -1,6 +1,30 @@
 /* Fuente opcional */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
+/* Fondo con imagen + overlay sutil */
+body{
+margin:0;
+background: var(--bg) url("../assets/bg.jpeg") center/cover no-repeat fixed;
+color: var(--ink);
+font-family: Inter,system-ui,Segoe UI,Roboto,Arial;
+}
+
+
+/* Capa de oscurecimiento para mejorar contraste del contenido */
+.page{
+position: relative;
+min-height: 100vh;
+padding: 16px;
+}
+.page::before{
+content: "";
+position: absolute; inset: 0;
+background: rgba(0,0,0,.35); /* oscurece el fondo para leer mejor */
+pointer-events: none;
+}
+/* Elevar el contenido por encima del overlay */
+.page > *{ position: relative; z-index: 1; }
+
 :root{
   --bg:#0b0b0b; --panel:#121212; --panel-2:#171717; --ink:#eaeaea; --muted:#9ca3af;
   --primary:#22c55e; --primary-ink:#ffffff; --accent:#3b82f6; --border:#2a2a2a; --border-dim:#1a1a1a;
@@ -37,6 +61,34 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,
 .modal-text{opacity:.95;line-height:1.55}
 .modal-options{display:grid;gap:8px;margin-top:10px}
 .modal-hint{opacity:.8;margin-top:8px;font-size:14px}
+
+.dice{
+  width: 64px; height: 64px;
+  display: grid; place-items: center;
+  border-radius: 12px; background: #fafafa; color: #111;
+  border: 2px solid #e5e7eb; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  cursor: pointer; user-select: none;
+  transition: transform .1s ease;
+}
+.dice:active{ transform: translateY(1px) }
+.dice[disabled]{ opacity:.7; cursor: not-allowed }
+
+.face{
+  width: 48px; height: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+}
+.cell{ display: grid; place-items: center }
+.dot{ width: 8px; height: 8px; background: #111; border-radius: 999px }
+
+/* Animación de agitación al tirar */
+@keyframes shake {
+  0%{ transform: rotate(0) translate(0,0) }
+  20%{ transform: rotate(5deg) translate(1px,-1px) }
+  40%{ transform: rotate(-5deg) translate(-1px,1px) }
+  60%{ transform: rotate(4deg) translate(1px,0) }
+  80%{ transform: rotate(-4deg) translate(-1px,0) }
+  100%{ transform: rotate(0) translate(0,0) }
+}
+.dice-rolling{ animation: shake .6s ease both } 
 
 /* Responsive: en pantallas estrechas, apilar imágenes */
 @media (max-width: 560px){
